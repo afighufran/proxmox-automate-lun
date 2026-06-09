@@ -109,7 +109,7 @@ fi
 
 echo "[7/7] Mengecek Pendaftaran Proxmox Datacenter Storage..."
 if ! pvesm status | grep -q "^$PVE_STORAGE"; then
-    pvesm add lvm "$PVE_STORAGE" --vgname "$VG_NAME" --content rootdir,images --shared 1
+    pvesm add lvm "$PVE_STORAGE" --vgname "$VG_NAME" --content rootdir,images --shared 1 --snapshot-as-volume-chain 1 --saferemove 1
 else
     echo ">> Storage sudah terdaftar di PVE Datacenter, melewati penambahan..."
 fi
